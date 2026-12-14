@@ -25,9 +25,15 @@ You can supply multiple filenames to compare them all with the first file:
 
     dssim file.png modified1.png modified2.png modified3.png
 
-You can save an image visualising the difference between the files:
+You can save images visualising the difference at each comparison scale between two files.
+Pass an output prefix rather than a filename:
 
-    dssim -o difference.png file.png file-modified.png
+    dssim -o difference file.png file-modified.png
+
+This writes numbered PNGs such as `difference-0.png` and `difference-1.png`.
+Open `difference-0.png` to see the full-resolution map, which shows fine details
+such as edges or noise. Higher numbers are smaller maps that highlight larger
+features, such as background changes.
 
 It's also usable [as a library](https://docs.rs/dssim).
 
